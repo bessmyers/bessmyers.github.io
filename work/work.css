@@ -988,3 +988,190 @@ html[data-hero-font="newspaper"] .severity-item:focus-visible {
     transform: rotate(var(--chaos-tilt, 0deg));
   }
 }
+
+/* ── AI auditing: decisions with their evidence ─────────────────── */
+.case-decision {
+  margin-top: 2.5rem;
+}
+
+.case-decision-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.case-decision-num {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.6rem;
+  text-align: center;
+}
+
+.case-decision .severity-grid { margin-top: 1.25rem; }
+
+/* Decision 2: the checks Spruce runs, as a static row */
+.case-section ol.spruce-checks {
+  list-style: none;
+  counter-reset: check;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  max-width: 640px;
+}
+
+.case-section .spruce-checks li {
+  counter-increment: check;
+  position: relative;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg-tint);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.case-section .spruce-checks li::before {
+  content: counter(check) " ";
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-right: 0.25rem;
+}
+
+
+.case-section .spruce-checks li.is-check {
+  border-color: color-mix(in srgb, var(--teal) 45%, var(--paper));
+  background: color-mix(in srgb, var(--teal) 10%, var(--paper));
+}
+
+/* Decision 3: an illustrative Spruce flag */
+.spruce-flag {
+  margin: 1.5rem 0 0;
+  max-width: 520px;
+}
+
+.spruce-flag-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+}
+
+.spruce-flag-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.spruce-flag-source { font-weight: 600; color: var(--ink); }
+
+.spruce-flag-sev {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.spruce-flag-rows {
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+}
+
+.spruce-flag-rows > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.45rem 0;
+}
+
+.spruce-flag-rows dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding-top: 0.15rem;
+}
+
+.spruce-flag-rows dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.spruce-flag-fix {
+  padding: 0.9rem 1.1rem 1rem;
+  background: var(--bg-tint);
+  border-top: 1px solid var(--rule);
+}
+
+.case-section .spruce-flag-fix p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: none;
+}
+
+.case-section .spruce-flag-fix .spruce-flag-fix-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.spruce-flag-diff del {
+  color: var(--coral);
+  background: color-mix(in srgb, var(--coral) 10%, transparent);
+  padding: 0 0.2rem;
+}
+
+.spruce-flag-diff ins {
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+  text-decoration: none;
+  padding: 0 0.2rem;
+  font-weight: 500;
+}
+
+.case-section .spruce-flag-fix .spruce-flag-status {
+  margin-top: 0.5rem;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.spruce-flag figcaption {
+  margin-top: 0.75rem;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .case-section ol.spruce-checks {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+
+  .spruce-flag-rows > div { grid-template-columns: 4rem minmax(0, 1fr); }
+}

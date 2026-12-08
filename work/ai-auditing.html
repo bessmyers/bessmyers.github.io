@@ -24,11 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Courier+Prime:wght@700&family=Dancing+Script:wght@600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="work.css?v=31" />
+  <link rel="stylesheet" href="work.css?v=36" />
   <script src="../chaos.js?v=1"></script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body>
 <header class="site-band site-band--header site-header">
@@ -97,25 +94,11 @@
     <h2 data-chaos-words>My approach</h2>
     <div class="case-section-body">
       <p>I built an agent called Spruce with Claude Code and connected it to internal tools for analytics and diff creation. Three decisions shaped it:</p>
-      <p>I defined what Spruce should care about most so it could triage instead of flagging everything. The prompt went through 23 rounds of testing before I trusted its judgment.</p>
-      <p>Before flagging a string, Spruce called other tools for support to check whether it was still live and how many daily views it got.</p>
-      <p>Spruce submitted fixes as draft diffs and never landed code itself. Every change got human review, and engineers' and designers' time stayed protected.</p>
-    </div>
-  </section>
 
-  <section class="case-section case-section--spruce">
-    <h2 data-chaos-words>How Spruce works</h2>
-    <div class="case-section-body">
-      <div class="spruce-flow-embed embedded-widget">
-        <div id="spruce-flow-root" role="region" aria-label="How Spruce works, step by step"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section">
-    <h2 data-chaos-words>Severity rubric</h2>
-    <div class="case-section-body">
-      <div class="severity-grid">
+      <div class="case-decision">
+        <h3 class="case-decision-title"><span class="case-decision-num" aria-hidden="true">1</span> Teach it to triage</h3>
+        <p>I defined what Spruce should care about most so it could triage instead of flagging everything. The prompt went through 23 rounds of testing before I trusted its judgment.</p>
+        <div class="severity-grid">
         <div class="severity-item severity-item--high" role="group" tabindex="0" aria-labelledby="severity-high">
           <h3 id="severity-high">High</h3>
           <p>Blocks assistive technology or translation. Vague or misleading CTA labels. High-traffic surfaces.</p>
@@ -128,6 +111,45 @@
           <h3 id="severity-low">Low</h3>
           <p>Casing, punctuation, or style drift that doesn't block comprehension.</p>
         </div>
+      </div>
+      </div>
+
+      <div class="case-decision">
+        <h3 class="case-decision-title"><span class="case-decision-num" aria-hidden="true">2</span> Check before flagging</h3>
+        <p>Before flagging a string, Spruce called other tools for support to check whether it was still live and how many daily views it got.</p>
+        <ol class="spruce-checks" aria-label="What Spruce checks before flagging a string">
+          <li>Scan high-traffic directories</li>
+          <li>Detect an issue</li>
+          <li class="is-check">Is the string still live?</li>
+          <li class="is-check">How many daily views?</li>
+          <li>Rate severity</li>
+          <li>Draft a diff</li>
+        </ol>
+      </div>
+
+      <div class="case-decision">
+        <h3 class="case-decision-title"><span class="case-decision-num" aria-hidden="true">3</span> Draft, never ship</h3>
+        <p>Spruce submitted fixes as draft diffs and never landed code itself. Every change got human review, and engineers' and designers' time stayed protected.</p>
+        <figure class="spruce-flag">
+          <div class="spruce-flag-card">
+            <div class="spruce-flag-head">
+              <span class="spruce-flag-source">Spruce flag</span>
+              <span class="spruce-flag-sev">High</span>
+            </div>
+            <dl class="spruce-flag-rows">
+              <div><dt>String</dt><dd>Button label: <q>Click here</q></dd></div>
+              <div><dt>Issue</dt><dd>Vague CTA. It doesn't say what happens next, and screen readers announce it without context.</dd></div>
+              <div><dt>Live</dt><dd>Yes</dd></div>
+              <div><dt>Traffic</dt><dd>High-traffic surface</dd></div>
+            </dl>
+            <div class="spruce-flag-fix">
+              <p class="spruce-flag-fix-label">Draft fix</p>
+              <p class="spruce-flag-diff"><del>Click here</del> <span aria-hidden="true">→</span> <ins>Update notification settings</ins></p>
+              <p class="spruce-flag-status">Draft diff · Waiting for review</p>
+            </div>
+          </div>
+          <figcaption>Illustrative example. Not actual Meta content.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -143,6 +165,5 @@
   <footer class="case-footer">© 2026 Bess Myers. Built with Claude Code.</footer>
 </div>
 
-<script type="text/babel" src="spruce-flow.jsx?v=16"></script>
 </body>
 </html>
