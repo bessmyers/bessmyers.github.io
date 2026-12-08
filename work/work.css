@@ -209,6 +209,14 @@ body {
 .proto-player > * { grid-column: 2; }
 .proto-player > .proto-heading { grid-column: 1; grid-row: 1; }
 
+/* Left-align the walkthrough with the inline screens above it */
+.proto-player > :not(.proto-heading) {
+  width: 100%;
+  max-width: 280px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
 /* Inline screens inside a case study's body column */
 .case-figure {
   margin: 2rem 0 2.5rem;
