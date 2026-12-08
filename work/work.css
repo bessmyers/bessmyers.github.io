@@ -256,6 +256,11 @@ body {
 .case-figure--notif figcaption { margin-top: 92px; }
 
 /* Numbered notes for an annotated screen */
+.case-figure--notes figcaption {
+  border-left: none;
+  padding-left: 0;
+}
+
 .case-section ol.case-notes {
   list-style: none;
   counter-reset: note;
