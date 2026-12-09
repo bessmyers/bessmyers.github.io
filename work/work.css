@@ -1249,3 +1249,11 @@ html[data-hero-font="newspaper"] .severity-item:focus-visible {
 @media (max-width: 640px) {
   .guidance-compare { grid-template-columns: 1fr; }
 }
+
+.case-section-body p a {
+  color: var(--coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-section-body p a:hover { color: var(--ink); }
