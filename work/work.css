@@ -1438,3 +1438,70 @@ html[data-hero-font="newspaper"] .severity-item:focus-visible {
 /* Keep the two button tags from colliding: secondary's tag sits below */
 .anatomy-btn--secondary .anatomy-tag { top: auto; bottom: -1.45rem; }
 .anatomy-dialog { padding-bottom: 2.2rem; }
+
+/* ── Privacy: early directions vs shipped strings ─────────────── */
+.iter {
+  margin: 2rem 0 0;
+  max-width: 640px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.case-section .iter-heading {
+  margin: 0;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-tint);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.iter-row { padding: 1rem 1.1rem 1.1rem; }
+.iter-row + .iter-row { border-top: 1px solid var(--rule); }
+
+.case-section .iter-where {
+  margin: 0 0 0.6rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.case-section .iter-line {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  align-items: baseline;
+  margin: 0 0 0.4rem;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.iter-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-section .iter-line--early { color: var(--ink-muted); }
+.iter-line--early .iter-tag { color: var(--ink-muted); }
+
+.case-section .iter-line--final { color: var(--ink); font-weight: 500; }
+.iter-line--final .iter-tag { color: var(--teal); }
+
+.case-section .iter-why {
+  margin: 0.6rem 0 0;
+  padding-left: 4.75rem;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .case-section .iter-line { grid-template-columns: 1fr; gap: 0.1rem; }
+  .case-section .iter-why { padding-left: 0; }
+}
