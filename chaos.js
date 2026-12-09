@@ -32,6 +32,26 @@
     emit();
   }
 
+  // Chaos-only display fonts load on demand, so Calm visitors never download them
+  var CHAOS_FONTS = 'https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Courier+Prime:wght@700&family=Dancing+Script:wght@600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600&family=Permanent+Marker&family=Special+Elite&family=UnifrakturMaguntia&display=swap';
+  var fontsLoaded = false;
+  function loadChaosFonts() {
+    if (fontsLoaded) return;
+    fontsLoaded = true;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = CHAOS_FONTS;
+    document.head.appendChild(link);
+  }
+  if (on) loadChaosFonts();
+  listeners.push(function (v) { if (v) loadChaosFonts(); });
+  // Start fetching as soon as someone reaches for a toggle
+  ['pointerover', 'focusin', 'touchstart'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (e.target.closest && e.target.closest('[data-chaos-toggle], .hero-switch')) loadChaosFonts();
+    }, { passive: true });
+  });
+
   window.SiteChaos = {
     get: function () { return on; },
     set: set,

@@ -1505,3 +1505,39 @@ html[data-hero-font="newspaper"] .severity-item:focus-visible {
   .case-section .iter-line { grid-template-columns: 1fr; gap: 0.1rem; }
   .case-section .iter-why { padding-left: 0; }
 }
+
+/* ── Next case study link ──────────────────────────────────────── */
+.case-next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--rule);
+}
+
+.case-next-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.case-next-link {
+  font-family: var(--sans);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.case-next-link:hover { color: var(--coral); }
+.case-next-link:hover span { padding-left: 0.2em; }
+.case-next-link span { transition: padding 0.2s var(--ease-out); }
