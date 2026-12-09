@@ -641,6 +641,11 @@ html[data-hero-font="newspaper"] .work-card:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.work-card-tags .work-card-tag--status {
+  color: var(--coral);
+  border-color: var(--coral);
+}
+
 .work-card-title {
   font-family: var(--sans);
   font-size: clamp(1.3rem, 1.1vw + 1rem, 1.65rem);
