@@ -562,8 +562,8 @@ html[data-hero-font="newspaper"] .work-card:focus-visible {
 .work-cards {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 2rem);
 }
 
 .work-card {
@@ -676,8 +676,25 @@ html[data-hero-font="newspaper"] .work-card:focus-visible {
   color: var(--ink-gray);
 }
 
-@media (max-width: 760px) {
-  .work-cards { grid-template-columns: 1fr; }
+/* Three across: stack the metric so the big number and label don't squeeze */
+.work-cards .work-card-metric {
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.work-cards .work-card-tags { gap: 0.3rem; }
+
+.work-cards .work-card-tags li,
+.work-cards .work-card-year { letter-spacing: 0.06em; }
+
+.work-cards .work-card-tags li { padding: 0.35rem 0.5rem; }
+
+.work-cards .work-card-metric-value {
+  font-size: clamp(2.25rem, 1.5vw + 1.25rem, 3rem);
+}
+
+@media (max-width: 960px) {
+  .work-cards { grid-template-columns: 1fr; max-width: 560px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
