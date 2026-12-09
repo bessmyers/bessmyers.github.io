@@ -279,23 +279,15 @@ body {
 .case-notes li {
   counter-increment: note;
   position: relative;
-  padding-left: 2rem;
+  padding-left: 1.35rem;
 }
 
 .case-notes li::before {
-  content: counter(note);
+  content: counter(note) ".";
   position: absolute;
   left: 0;
-  top: 0.05em;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  background: var(--teal);
-  color: var(--paper);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.4rem;
-  text-align: center;
+  top: 0;
+  color: var(--ink);
 }
 
 .case-notes li:last-child { margin-bottom: 0; }
