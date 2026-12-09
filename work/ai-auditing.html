@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Courier+Prime:wght@700&family=Dancing+Script:wght@600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,400;1,700&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="work.css?v=36" />
+  <link rel="stylesheet" href="work.css?v=39" />
   <script src="../chaos.js?v=1"></script>
 </head>
 <body>
@@ -96,7 +96,7 @@
       <p>I built an agent called Spruce with Claude Code and connected it to internal tools for analytics and diff creation. Three decisions shaped it:</p>
 
       <div class="case-decision">
-        <h3 class="case-decision-title"><span class="case-decision-num" aria-hidden="true">1</span> Teach it to triage</h3>
+        <h3 class="case-decision-title"><span class="case-decision-num">1</span> Teach it to triage</h3>
         <p>I defined what Spruce should care about most so it could triage instead of flagging everything. Early diffs flagged strings that weren’t live or “issues” that weren’t real problems, so I tightened its content design guidance over 23 rounds of testing before I trusted its judgment.</p>
         <div class="severity-grid">
         <div class="severity-item severity-item--high" role="group" tabindex="0" aria-labelledby="severity-high">
@@ -115,7 +115,7 @@
       </div>
 
       <div class="case-decision">
-        <h3 class="case-decision-title"><span class="case-decision-num" aria-hidden="true">2</span> Check before flagging</h3>
+        <h3 class="case-decision-title"><span class="case-decision-num">2</span> Check before flagging</h3>
         <p>Before flagging a string, Spruce called other tools for support to check whether it was still live and how many daily views it got.</p>
         <ol class="spruce-checks" aria-label="What Spruce checks before flagging a string">
           <li>Scan high-traffic directories</li>
@@ -128,7 +128,7 @@
       </div>
 
       <div class="case-decision">
-        <h3 class="case-decision-title"><span class="case-decision-num" aria-hidden="true">3</span> Don’t ship diffs autonomously</h3>
+        <h3 class="case-decision-title"><span class="case-decision-num">3</span> Don’t ship diffs autonomously</h3>
         <p>Spruce submitted fixes as draft diffs and never landed code itself. Every change got human review.</p>
         <figure class="spruce-flag">
           <div class="spruce-flag-card">

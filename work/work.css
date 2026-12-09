@@ -996,8 +996,8 @@ html[data-hero-font="newspaper"] .severity-item:focus-visible {
 
 .case-decision-title {
   display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  align-items: baseline;
+  gap: 0.35rem;
   margin: 0 0 0.75rem;
   font-family: var(--sans);
   font-size: 19px;
@@ -1008,15 +1008,10 @@ html[data-hero-font="newspaper"] .severity-item:focus-visible {
 
 .case-decision-num {
   flex: none;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: var(--teal);
-  color: var(--paper);
-  font-size: 13px;
-  line-height: 1.6rem;
-  text-align: center;
+  color: var(--ink);
 }
+
+.case-decision-num::after { content: "."; }
 
 .case-decision .severity-grid { margin-top: 1.25rem; }
 
